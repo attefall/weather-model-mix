@@ -1,0 +1,132 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Weather Model Mix",
+        "description": "A forecast blended from 13 weather models (Open-Meteo), using the method from Himla Weather. No account or API key needed.",
+        "data": {
+          "name": "Name",
+          "location": "Location",
+          "station_correction": "Correct \"right now\" with SMHI weather stations (Sweden)"
+        },
+        "data_description": {
+          "station_correction": "Temperature and cloud cover right now are adjusted with the nearest SMHI stations within 50 km. Has no effect outside Sweden."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This location is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "station_correction": "Correct \"right now\" with SMHI weather stations (Sweden)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "precipitation_outlook_hour": {
+        "name": "Precipitation this hour",
+        "state": {
+          "none": "No precipitation",
+          "possible_rain": "Risk of rain",
+          "possible_sleet": "Risk of sleet",
+          "possible_snow": "Risk of snow",
+          "likely_rain": "Rain likely",
+          "likely_sleet": "Sleet likely",
+          "likely_snow": "Snow likely"
+        },
+        "state_attributes": {
+          "chance": {
+            "name": "Chance"
+          },
+          "precipitation": {
+            "name": "Precipitation"
+          },
+          "level": {
+            "name": "Level",
+            "state": {
+              "none": "None",
+              "possible": "Possible",
+              "likely": "Likely"
+            }
+          },
+          "precipitation_type": {
+            "name": "Type",
+            "state": {
+              "rain": "Rain",
+              "sleet": "Sleet",
+              "snow": "Snow"
+            }
+          }
+        }
+      },
+      "precipitation_outlook_today": {
+        "name": "Precipitation expected today",
+        "state": {
+          "none": "No precipitation",
+          "possible_rain": "Risk of rain",
+          "possible_sleet": "Risk of sleet",
+          "possible_snow": "Risk of snow",
+          "likely_rain": "Rain likely",
+          "likely_sleet": "Sleet likely",
+          "likely_snow": "Snow likely"
+        },
+        "state_attributes": {
+          "chance": {
+            "name": "Chance"
+          },
+          "precipitation": {
+            "name": "Precipitation"
+          },
+          "level": {
+            "name": "Level",
+            "state": {
+              "none": "None",
+              "possible": "Possible",
+              "likely": "Likely"
+            }
+          },
+          "precipitation_type": {
+            "name": "Type",
+            "state": {
+              "rain": "Rain",
+              "sleet": "Sleet",
+              "snow": "Snow"
+            }
+          }
+        }
+      },
+      "rain_chance_hour": {
+        "name": "Rain chance this hour"
+      },
+      "rain_chance_today": {
+        "name": "Rain chance today"
+      },
+      "precipitation_today": {
+        "name": "Precipitation today"
+      },
+      "temperature_spread": {
+        "name": "Temperature spread",
+        "state_attributes": {
+          "p10": {
+            "name": "10th percentile"
+          },
+          "p90": {
+            "name": "90th percentile"
+          }
+        }
+      },
+      "models": {
+        "name": "Models in use"
+      },
+      "temperature_correction": {
+        "name": "SMHI temperature correction"
+      }
+    }
+  }
+}

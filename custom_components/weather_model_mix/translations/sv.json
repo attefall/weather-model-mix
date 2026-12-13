@@ -1,0 +1,132 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Weather Model Mix",
+        "description": "En prognos sammanvägd från 13 vädermodeller (Open-Meteo), med metoden från Himla Väder. Inget konto eller API-nyckel behövs.",
+        "data": {
+          "name": "Namn",
+          "location": "Plats",
+          "station_correction": "Rätta \"just nu\" med SMHI:s väderstationer (Sverige)"
+        },
+        "data_description": {
+          "station_correction": "Temperatur och molnighet just nu justeras med närmaste SMHI-stationer inom 5 mil. Påverkar inget utanför Sverige."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Den här platsen är redan tillagd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "station_correction": "Rätta \"just nu\" med SMHI:s väderstationer (Sverige)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "precipitation_outlook_hour": {
+        "name": "Nederbörd denna timme",
+        "state": {
+          "none": "Uppehåll",
+          "possible_rain": "Risk för regn",
+          "possible_sleet": "Risk för snöblandat",
+          "possible_snow": "Risk för snö",
+          "likely_rain": "Troligen regn",
+          "likely_sleet": "Troligen snöblandat",
+          "likely_snow": "Troligen snö"
+        },
+        "state_attributes": {
+          "chance": {
+            "name": "Risk"
+          },
+          "precipitation": {
+            "name": "Nederbörd"
+          },
+          "level": {
+            "name": "Nivå",
+            "state": {
+              "none": "Ingen",
+              "possible": "Möjlig",
+              "likely": "Trolig"
+            }
+          },
+          "precipitation_type": {
+            "name": "Typ",
+            "state": {
+              "rain": "Regn",
+              "sleet": "Snöblandat",
+              "snow": "Snö"
+            }
+          }
+        }
+      },
+      "precipitation_outlook_today": {
+        "name": "Nederbörd väntas i dag",
+        "state": {
+          "none": "Uppehåll",
+          "possible_rain": "Risk för regn",
+          "possible_sleet": "Risk för snöblandat",
+          "possible_snow": "Risk för snö",
+          "likely_rain": "Troligen regn",
+          "likely_sleet": "Troligen snöblandat",
+          "likely_snow": "Troligen snö"
+        },
+        "state_attributes": {
+          "chance": {
+            "name": "Risk"
+          },
+          "precipitation": {
+            "name": "Nederbörd"
+          },
+          "level": {
+            "name": "Nivå",
+            "state": {
+              "none": "Ingen",
+              "possible": "Möjlig",
+              "likely": "Trolig"
+            }
+          },
+          "precipitation_type": {
+            "name": "Typ",
+            "state": {
+              "rain": "Regn",
+              "sleet": "Snöblandat",
+              "snow": "Snö"
+            }
+          }
+        }
+      },
+      "rain_chance_hour": {
+        "name": "Regnrisk denna timme"
+      },
+      "rain_chance_today": {
+        "name": "Regnrisk i dag"
+      },
+      "precipitation_today": {
+        "name": "Nederbörd i dag"
+      },
+      "temperature_spread": {
+        "name": "Temperaturspann",
+        "state_attributes": {
+          "p10": {
+            "name": "10:e percentilen"
+          },
+          "p90": {
+            "name": "90:e percentilen"
+          }
+        }
+      },
+      "models": {
+        "name": "Modeller i bruk"
+      },
+      "temperature_correction": {
+        "name": "SMHI-rättning av temperatur"
+      }
+    }
+  }
+}

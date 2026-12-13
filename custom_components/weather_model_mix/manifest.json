@@ -1,0 +1,14 @@
+{
+  "domain": "weather_model_mix",
+  "name": "Weather Model Mix",
+  "codeowners": [
+    "@attefall"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/attefall/weather-model-mix",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/attefall/weather-model-mix/issues",
+  "requirements": [],
+  "version": "0.2.0"
+}
