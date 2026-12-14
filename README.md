@@ -93,6 +93,12 @@ No API keys are needed.
 - SMHI's latest station observations are fetched every 20 minutes.
 - Each Home Assistant installation calls the sources from its own IP address.
 
+## How this was built
+
+Weather Model Mix is developed by Magnus Attefall with the help of Claude, an AI assistant from Anthropic. Claude wrote most of the Python code from Himla Weather's Dart source, under my direction and review.
+
+The port is checked against Himla Weather's own test data: the blended values match the app's reference results hour by hour and day by day, and the automated tests run on every change. Questions and bug reports are welcome as GitHub issues.
+
 ## Credits and licenses
 
 - **Method and calibration:** [Himla Weather](https://github.com/mickes66/himla-weather) by Mikael Sjösten, LGPL-3.0. The files in this repository that are ported from it say so at the top.
