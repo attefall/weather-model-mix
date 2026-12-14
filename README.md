@@ -30,6 +30,10 @@ No account, no API key and no cloud service of its own: your Home Assistant fetc
 | Models in use | How many of the 13 models cover this hour and place (diagnostic) |
 | SMHI temperature correction | How many degrees the station correction adds right now (diagnostic) |
 
+![Precipitation sensors shown as dashboard cards: no precipitation, risk of sleet, rain likely, risk of rain, risk of snow, snow likely](docs/images/precipitation-states.png)
+
+*The two precipitation sensors shown as dashboard cards (Markdown cards styled with card-mod). The values are examples.*
+
 ### Why three levels and not yes/no
 
 A probability can't be turned into a yes/no that is right for everyone: the best limit depends on what the answer is used for. Taking an umbrella is cheap, so a low limit pays off; cancelling something is expensive, so it needs a high one (the cost–loss model in forecast verification). The two sensors therefore give three levels from the calibrated chance, rounded to tens as it is shown:
