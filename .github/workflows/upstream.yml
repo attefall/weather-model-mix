@@ -1,0 +1,91 @@
+name: Check Himla Weather releases
+
+# Once a week: has Himla Weather released a version that changes the files
+# this integration is ported from? If so, open an issue (GitHub then emails
+# the repository owner). Releases that only change the app itself are ignored.
+
+on:
+  schedule:
+    - cron: "23 6 * * 1" # Mondays 06:23 UTC
+  workflow_dispatch:
+    inputs:
+      compare_from:
+        description: "Compare from this upstream tag instead of the ported one (for testing)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Only print the result, don't open an issue"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare with the latest Himla Weather release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM: mickes66/himla-weather
+          COMPARE_FROM: ${{ inputs.compare_from }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+
+          ported=$(grep -oP 'UPSTREAM_VERSION = "\K[^"]+' custom_components/weather_model_mix/blend.py)
+          from="${COMPARE_FROM:-$ported}"
+          latest=$(gh api "repos/$UPSTREAM/releases/latest" --jq .tag_name)
+          echo "Ported from: $ported  Comparing from: $from  Latest upstream: $latest"
+
+          if [ "$from" = "$latest" ]; then
+            echo "Up to date."
+            exit 0
+          fi
+
+          # The files the integration is ported from.
+          watched='^app/lib/(data/(blend|open_meteo|observed)\.dart|ui/look\.dart)$'
+          changed=$(gh api "repos/$UPSTREAM/compare/$from...$latest" --paginate \
+            --jq '.files[].filename' | grep -E "$watched" | sort -u || true)
+
+          if [ -z "$changed" ]; then
+            echo "$latest changes none of the ported files. Nothing to do."
+            exit 0
+          fi
+
+          echo "Changed ported files:"
+          echo "$changed"
+
+          title="Himla Weather $latest changes ported files"
+          body=$(cat <<EOF
+          Himla Weather **$latest** has been released and changes files this integration is ported from (ported version: **$ported**).
+
+          Changed files:
+          $(echo "$changed" | sed 's/^/- `/; s/$/`/')
+
+          - Changes: https://github.com/$UPSTREAM/compare/$from...$latest
+          - Release: https://github.com/$UPSTREAM/releases/tag/$latest
+          - Changelog: https://github.com/$UPSTREAM/blob/$latest/CHANGELOG.md
+
+          To update: port the changes, update \`UPSTREAM_VERSION\` in \`blend.py\` and the test fixtures, and make a new release.
+          EOF
+          )
+
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "--- Dry run, would open issue: $title"
+            echo "$body"
+            exit 0
+          fi
+
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all \
+            --search "\"$title\" in:title" --json number --jq 'length')
+          if [ "$existing" != "0" ]; then
+            echo "Issue already exists."
+            exit 0
+          fi
+
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
