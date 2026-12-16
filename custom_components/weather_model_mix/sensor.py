@@ -81,7 +81,26 @@ def _outlook_hour_attrs(c: WeatherModelMixCoordinator) -> dict[str, Any]:
         "precipitation": round(h.precipitation, 1),
         "level": blend.outlook_level(percent),
         "precipitation_type": blend.precip_type(h.snow_share),
+        "hours": _next_hours(c),
     }
+
+
+HOURS_AHEAD = 12
+
+
+def _next_hours(c: WeatherModelMixCoordinator) -> list[dict[str, Any]]:
+    """The rain chance hour by hour, from the current hour, for a bar chart."""
+    if c.data is None:
+        return []
+    return [
+        {
+            "time": h.time.isoformat(),
+            "chance": blend.rain_percent(h.rain_chance),
+            "precipitation": round(h.precipitation, 1),
+            "precipitation_type": blend.precip_type(h.snow_share),
+        }
+        for h in c.data.upcoming_hours(dt_util.utcnow())[:HOURS_AHEAD]
+    ]
 
 
 def _outlook_today(c: WeatherModelMixCoordinator) -> str | None:
@@ -204,6 +223,8 @@ class MixSensor(WeatherModelMixEntity, SensorEntity):
     """A value from the blend."""
 
     entity_description: MixSensorDescription
+    # The hour list changes every hour; it is for cards, not for history.
+    _unrecorded_attributes = frozenset({"hours"})
 
     def __init__(
         self, coordinator: WeatherModelMixCoordinator, description: MixSensorDescription
