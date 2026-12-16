@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- **Today's rain chance never reads lower than an hour still to come.** Before, "today" was only the chance of at least 1 mm in total, so a day with a 50 % hour at 19 could still show 20 % today. Now it is the higher of the two. Days ahead in the forecast are unchanged.
+- New attribute `chance_1mm` on **Precipitation expected today**: the chance of at least 1 mm in the waking hours left, as before.
+
 ## 0.2.0
 
 - New sensors **Precipitation this hour** and **Precipitation expected today**: No precipitation / Risk of rain, sleet or snow / Rain, sleet or snow likely, with chance, amount, level and type as attributes.

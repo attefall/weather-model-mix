@@ -266,6 +266,10 @@ class Day:
     snow_share: float
     thunder_share: float
     hours: list[Hour] = field(default_factory=list)
+    # Chance of >= 1 mm in the waking part, Himla's "wet day". For days ahead
+    # it is the same as rain_chance; for today rain_chance is raised to the
+    # highest hour left (see rest()).
+    wet_chance: float = 0.0
     # Each model's precipitation hour by hour in the waking part.
     model_rain: list[list[tuple[datetime, float]]] = field(default_factory=list)
 
@@ -293,10 +297,22 @@ class Day:
         """Today: only the waking time that is left (from the current hour)."""
         if not self.model_rain:
             return self
-        mm, chance = Day.rain_from(
-            self.model_rain, now.replace(minute=0, second=0, microsecond=0)
+        start = now.replace(minute=0, second=0, microsecond=0)
+        mm, wet = Day.rain_from(self.model_rain, start)
+        # "Today" must never read lower than an hour still to come: a 50 %
+        # hour at 19 and "20 % today" looks like a contradiction, even though
+        # the day figure only asks for >= 1 mm in total.
+        left = [
+            h.rain_chance
+            for h in self.hours
+            if h.time >= start and WAKE_FROM <= h.time.hour < WAKE_TO
+        ]
+        return replace(
+            self,
+            precipitation=mm,
+            rain_chance=max([wet, *left]),
+            wet_chance=wet,
         )
-        return replace(self, precipitation=mm, rain_chance=chance)
 
 
 def _values_at(f: ModelForecast, i: int) -> dict[str, dict[str, float]]:
@@ -423,6 +439,7 @@ def blend_days(f: ModelForecast, hours: list[Hour], tz: tzinfo) -> list[Day]:
                 low=mean(each(lambda rows: min(r["temperature_2m"] for r in rows))),
                 precipitation=rain_mm,
                 rain_chance=rain_chance,
+                wet_chance=rain_chance,
                 wind=mean(each(lambda rows: max(r["wind_speed_10m"] for r in rows))),
                 gusts=mean(each(lambda rows: max(r["wind_gusts_10m"] for r in rows))),
                 cloud=mean([h.cloud for h in daytime]) if daytime else 0.0,

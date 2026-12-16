@@ -24,7 +24,7 @@ No account, no API key and no cloud service of its own: your Home Assistant fetc
 | Precipitation this hour | **No precipitation**, **Risk of rain/sleet/snow** or **Rain/Sleet/Snow likely**. Attributes: `chance` (%), `precipitation` (mm), `level`, `precipitation_type` |
 | Precipitation expected today | The same for the waking part of the day (06–20) that is left |
 | Rain chance this hour | Calibrated chance of at least 0.1 mm this hour, in tens of percent |
-| Rain chance today | Chance of at least 1 mm during the waking part of the day (06–20) that is left |
+| Rain chance today | Chance of rain during the waking part of the day (06–20) that is left: the chance of at least 1 mm in total, but never lower than the highest hour still to come. The 1 mm chance alone is the `chance_1mm` attribute on Precipitation expected today |
 | Precipitation today | Median of the models' precipitation for the rest of the waking day |
 | Temperature spread | Difference between the 10th and 90th percentile of the models right now: how much they disagree. Attributes `p10` and `p90` |
 | Models in use | How many of the 13 models cover this hour and place (diagnostic) |
