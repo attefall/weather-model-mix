@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- New attribute `hours` on **Precipitation this hour**: the next 12 hours with time, rain chance, amount and type, so a card can show *when* the rain may come as bars. It is not saved in the history database.
+
 ## 0.2.1
 
 - **Today's rain chance never reads lower than an hour still to come.** Before, "today" was only the chance of at least 1 mm in total, so a day with a 50 % hour at 19 could still show 20 % today. Now it is the higher of the two. Days ahead in the forecast are unchanged.

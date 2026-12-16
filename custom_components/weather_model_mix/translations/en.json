@@ -44,6 +44,9 @@
           "chance": {
             "name": "Chance"
           },
+          "hours": {
+            "name": "Next hours"
+          },
           "precipitation": {
             "name": "Precipitation"
           },

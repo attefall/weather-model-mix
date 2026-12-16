@@ -107,6 +107,13 @@ async def test_setup_creates_entities(
         print(eid, s.state, dict(s.attributes))
         assert s.state not in ("unknown", "unavailable")
 
+    hours = hass.states.get(
+        "sensor.weather_model_mix_precipitation_this_hour"
+    ).attributes["hours"]
+    assert len(hours) == 12
+    assert all(0 <= h["chance"] <= 100 and h["chance"] % 10 == 0 for h in hours)
+    assert [h["time"] for h in hours] == sorted(h["time"] for h in hours)
+
     for kind in ("hourly", "daily"):
         resp = await hass.services.async_call(
             WEATHER_DOMAIN,

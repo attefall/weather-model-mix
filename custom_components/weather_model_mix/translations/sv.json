@@ -44,6 +44,9 @@
           "chance": {
             "name": "Risk"
           },
+          "hours": {
+            "name": "Kommande timmar"
+          },
           "precipitation": {
             "name": "Nederbörd"
           },
