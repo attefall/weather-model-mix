@@ -100,6 +100,7 @@ def _outlook_today_attrs(c: WeatherModelMixCoordinator) -> dict[str, Any]:
     percent = blend.rain_percent(d.rain_chance)
     return {
         "chance": percent,
+        "chance_1mm": blend.rain_percent(d.wet_chance),
         "precipitation": round(d.precipitation, 1),
         "level": blend.outlook_level(percent),
         "precipitation_type": blend.precip_type(blend.day_snow_share(d, now)),

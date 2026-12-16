@@ -80,6 +80,9 @@
           "chance": {
             "name": "Risk"
           },
+          "chance_1mm": {
+            "name": "Risk för minst 1 mm"
+          },
           "precipitation": {
             "name": "Nederbörd"
           },

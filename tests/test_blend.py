@@ -136,11 +136,23 @@ def test_today_only_waking_time_left_counts(days):
         return d.start + timedelta(hours=hour)
 
     assert d.rest(at(3)).precipitation == d.precipitation
-    assert d.rest(at(6)).rain_chance == d.rain_chance
+    assert d.rest(at(6)).wet_chance == d.rain_chance
     assert d.rest(at(20)).precipitation == 0
     assert d.rest(at(20)).rain_chance == 0
     for h in range(7, 20):
-        assert d.rest(at(h)).rain_chance <= d.rain_chance
+        assert d.rest(at(h)).wet_chance <= d.rain_chance
+        assert d.rest(at(h)).rain_chance <= d.rest(at(h - 1)).rain_chance
+
+
+def test_today_never_lower_than_an_hour_left(days):
+    for d in days:
+        for hour in range(0, 21):
+            now = d.start + timedelta(hours=hour)
+            today = d.rest(now)
+            assert today.rain_chance >= today.wet_chance
+            for h in d.hours:
+                if h.time >= now and blend.WAKE_FROM <= h.time.hour < blend.WAKE_TO:
+                    assert today.rain_chance >= h.rain_chance
 
 
 def test_ten_days_from_fetch_day(hours, days):

@@ -80,6 +80,9 @@
           "chance": {
             "name": "Chance"
           },
+          "chance_1mm": {
+            "name": "Chance of 1 mm or more"
+          },
           "precipitation": {
             "name": "Precipitation"
           },
